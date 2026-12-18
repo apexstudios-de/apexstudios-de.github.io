@@ -11,6 +11,10 @@ RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
 # www auf die nackte Domain
 RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
 RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
+# Kurzadresse unter geteilten Abrechnungen aus Apex Split (App ab 1.0.2).
+# NIE entfernen: sie steht in Nachrichten, die Nutzer schon verschickt haben.
+# 302, damit das Ziel spaeter wechseln kann. /split/datenschutz.html bleibt frei.
+RewriteRule ^split/?$ https://play.google.com/store/apps/details?id=com.apexsplit.apex_split&referrer=utm_source\%3Dabrechnung [R=302,NE,L]
 # Quelltext-Reste des Repos nicht ausliefern
 RewriteRule (^|/)(README\.md|\.nojekyll|\.git.*)$ - [R=404,L]
 
